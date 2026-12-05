@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import { parseYamlSubset, renderMarkdown, findWikiLinks } from '../scripts/lib.mjs';
+
+test('frontmatter subset: scalars, lists and maps', () => {
+  const d = parseYamlSubset([
+    'title: "A: quoted"', 'order: 3', 'draft: false', 'tags: [a, "b c"]',
+    'related:', '  - x', '  - y', 'specs:', '  Flash: 4 MB', '  "Odd: key": 1',
+  ].join('\n'));
+  assert.deepEqual(d, { title: 'A: quoted', order: 3, draft: false, tags: ['a', 'b c'], related: ['x', 'y'], specs: { Flash: '4 MB', 'Odd: key': 1 } });
+});
+
+test('wiki links resolve, keep anchors and labels', () => {
+  const ctx = { resolve: (id) => (id === 'known' ? { url: '../known/', title: 'Known' } : null) };
+  const { html } = renderMarkdown('See [[known]], [[known#specs|the specs]] and [[missing]].', ctx);
+  assert.match(html, /href="\.\.\/known\/">Known<\/a>/);
+  assert.match(html, /href="\.\.\/known\/#specs">the specs<\/a>/);
+  assert.match(html, /class="broken-link"/);
+  assert.deepEqual(findWikiLinks('[[a]] [[b#c|d]] [[a]]'), ['a', 'b']);
+});
+
+test('headings get stable, unique anchors', () => {
+  const { headings } = renderMarkdown('## Steps {#steps}\n## Notes\n## Notes', { resolve: () => null });
+  assert.deepEqual(headings.map((h) => h.id), ['steps', 'notes', 'notes-2']);
+});
+
+test('build succeeds and writes HTML, data, robots.txt and llms.txt', () => {
+  execFileSync('node', ['scripts/build.mjs'], { env: { ...process.env, OUT_DIR: 'dist-test' } });
+  try {
+    const index = JSON.parse(fs.readFileSync('dist-test/data/index.json', 'utf8'));
+    assert.ok(index.resources.length > 0);
+    for (const r of index.resources) {
+      assert.ok(fs.existsSync(`dist-test/${r.section}/${r.id}/index.html`), r.id);
+      assert.ok(fs.existsSync(`dist-test/data/resources/${r.id}.json`), r.id);
+      assert.ok(fs.existsSync(`dist-test/id/${r.id}/index.html`), r.id);
+    }
+    assert.match(fs.readFileSync('dist-test/robots.txt', 'utf8'), /Allow: \/data\//);
+    assert.ok(fs.existsSync('dist-test/llms.txt'));
+  } finally {
+    fs.rmSync('dist-test', { recursive: true, force: true });
+  }
+});

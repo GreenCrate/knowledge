@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="30" y="58" width="110" height="84" rx="8" fill="#23302a"/>
+  <rect x="66" y="74" width="56" height="40" rx="3" fill="#c3c8c5"/>
+  <text x="74" y="98" font-family="ui-monospace,monospace" font-size="10" fill="#5d6460">ESP32</text>
+  <rect x="196" y="74" width="60" height="60" rx="8" fill="#2a5f8f"/>
+  <rect x="214" y="90" width="22" height="22" rx="2" fill="#1b1f1d"/>
+  <path d="M140 80c30 0 26 20 56 20" stroke="#ef5b4c" stroke-width="3" fill="none"/>
+  <path d="M140 92c30 0 26 16 56 16" stroke="#222" stroke-width="3" fill="none"/>
+  <path d="M140 104c30 0 26 12 56 12" stroke="#3b8fd8" stroke-width="3" fill="none"/>
+  <path d="M140 116c30 0 26 8 56 8" stroke="#e8b23a" stroke-width="3" fill="none"/>
+  <rect x="176" y="18" width="118" height="40" rx="8" fill="#1f2622"/>
+  <text x="186" y="44" font-family="ui-monospace,monospace" font-size="15" fill="#5fe0a0">21.47 °C</text>
+  <path d="M206 58l-6 12" stroke="#1f2622" stroke-width="3"/>
+</svg>

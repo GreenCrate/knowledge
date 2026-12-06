@@ -96,7 +96,7 @@ A wiki keeps only its content, config and overrides, and installs the engine fro
 {
   "type": "module",
   "scripts": { "build": "knowledge build", "serve": "knowledge serve", "dev": "knowledge dev" },
-  "dependencies": { "knowledge-wiki": "git+https://github.com/GreenCrate/knowledge.git#v0.2.0" }
+  "dependencies": { "knowledge-wiki": "git+https://github.com/GreenCrate/knowledge.git#v0.3.0" }
 }
 ```
 
@@ -108,7 +108,7 @@ my-wiki/
   schema/resource.schema.json optional: replaces the engine schema
 ```
 
-**Updating.** Release engine changes here by bumping `version` in `package.json`, committing, and tagging: `git tag v0.3.0 && git push origin main v0.3.0`. In each wiki, change the tag in `package.json` and run `npm install` (or `npm install git+https://github.com/GreenCrate/knowledge.git#v0.3.0`). The lockfile pins the exact commit, so a wiki never changes until you bump it. The repo is public, so installs need no credentials.
+**Updating.** Release engine changes here by bumping `version` in `package.json`, committing, and tagging: `git tag v0.4.0 && git push origin main v0.4.0`. In each wiki, change the tag in `package.json` and run `npm install` (or `npm install git+https://github.com/GreenCrate/knowledge.git#v0.4.0`). The lockfile pins the exact commit, so a wiki never changes until you bump it. The repo is public, so installs need no credentials.
 
 **Config.** `knowledge.config.mjs` default-exports an object. All keys are optional:
 
@@ -134,6 +134,7 @@ my-wiki/
 | `cardPreview(r, up, api)`, `cardMeta(r, api)` | Cards | HTML |
 | `eyebrow`, `hero`, `sideBlocks`, `dataLinks` `(r, api)` | Resource page | HTML |
 | `jsonLd(r, api)`, `structuredDataRows(api)` | Page metadata, Structured data page | fields, HTML rows |
+| `headScript(api)` | Every page's `<head>`, before the stylesheets | inline JS that runs before first paint, e.g. to apply a saved look without a flash. Keep it tiny; it blocks rendering. |
 
 The engine's own helpers are importable: `import { renderMarkdown, escapeHtml } from 'knowledge-wiki/lib'`, and `import { build } from 'knowledge-wiki'`.
 

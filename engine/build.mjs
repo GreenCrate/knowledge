@@ -301,6 +301,8 @@ export async function build({ root = process.cwd(), outDir = process.env.OUT_DIR
   ].join('\n'));
 
   // --- HTML ----------------------------------------------------------------
+  // Hook headScript(api): inline, render-blocking JS in <head> (e.g. apply a saved look before first paint).
+  const headScript = all('headScript', api).join(';\n');
   function page({ depth, title, description, current, crumbs, body, alternates = [], jsonLd }) {
     const up = '../'.repeat(depth);
     const href = (p) => up + p;
@@ -326,7 +328,7 @@ export async function build({ root = process.cwd(), outDir = process.env.OUT_DIR
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>${THEME_BOOT}</script>
-<title>${esc(title === site.title ? title : `${title} · ${site.title}`)}</title>
+${headScript ? `<script>${headScript}</script>\n` : ''}<title>${esc(title === site.title ? title : `${title} · ${site.title}`)}</title>
 <meta name="description" content="${esc(description || site.description)}">
 ${canonical}
 <link rel="stylesheet" href="${href('assets/style.css')}">

@@ -65,3 +65,15 @@ test('config labels and plugin hooks reach the output', async () => {
     fs.rmSync('dist-test-hooks', { recursive: true, force: true });
   }
 });
+
+test('headScript hook is inlined in <head> before the stylesheet', async () => {
+  const { build } = await import('../engine/build.mjs');
+  await build({ root: '.', outDir: 'dist-test-head', config: { headScript: () => 'window.__early=1' } });
+  try {
+    const home = fs.readFileSync('dist-test-head/index.html', 'utf8');
+    const at = home.indexOf('<script>window.__early=1</script>');
+    assert.ok(at > -1 && at < home.indexOf('assets/style.css'));
+  } finally {
+    fs.rmSync('dist-test-head', { recursive: true, force: true });
+  }
+});

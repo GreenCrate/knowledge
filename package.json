@@ -1,6 +1,6 @@
 {
   "name": "knowledge-wiki",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Wiki engine and template: structured Markdown/YAML resources -> static HTML + JSON index for people and AI.",
   "type": "module",

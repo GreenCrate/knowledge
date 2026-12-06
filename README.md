@@ -108,7 +108,7 @@ my-wiki/
   schema/resource.schema.json optional: replaces the engine schema
 ```
 
-**Updating.** Release engine changes here by bumping `version` in `package.json`, committing, and tagging: `git tag v0.3.0 && git push origin main v0.3.0`. In each wiki, change the tag in `package.json` and run `npm install` (or `npm install git+https://github.com/GreenCrate/knowledge.git#v0.3.0`). The lockfile pins the exact commit, so a wiki never changes until you bump it. The repo is private, so installs use your git credentials; CI needs a read token (see the derived wikis' `pages.yml`).
+**Updating.** Release engine changes here by bumping `version` in `package.json`, committing, and tagging: `git tag v0.3.0 && git push origin main v0.3.0`. In each wiki, change the tag in `package.json` and run `npm install` (or `npm install git+https://github.com/GreenCrate/knowledge.git#v0.3.0`). The lockfile pins the exact commit, so a wiki never changes until you bump it. The repo is public, so installs need no credentials.
 
 **Config.** `knowledge.config.mjs` default-exports an object. All keys are optional:
 

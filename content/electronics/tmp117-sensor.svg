@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="100" y="40" width="120" height="120" rx="10" fill="#2a5f8f"/>
+  <circle cx="116" cy="56" r="7" fill="#fbfaf7" stroke="#d9b85c" stroke-width="3"/>
+  <circle cx="204" cy="56" r="7" fill="#fbfaf7" stroke="#d9b85c" stroke-width="3"/>
+  <rect x="146" y="70" width="28" height="28" rx="3" fill="#1b1f1d"/>
+  <g stroke="#c3c8c5" stroke-width="2"><path d="M142 76h4M142 84h4M142 92h4M174 76h4M174 84h4M174 92h4"/></g>
+  <g fill="#d9b85c"><circle cx="124" cy="142" r="5"/><circle cx="148" cy="142" r="5"/><circle cx="172" cy="142" r="5"/><circle cx="196" cy="142" r="5"/></g>
+  <g font-family="ui-monospace,monospace" font-size="8" fill="#e4edf5" text-anchor="middle"><text x="124" y="128">VCC</text><text x="148" y="128">GND</text><text x="172" y="128">SDA</text><text x="196" y="128">SCL</text></g>
+  <g transform="translate(244 62)"><rect x="0" y="0" width="12" height="54" rx="6" fill="#fff" stroke="#9aa19c" stroke-width="2"/><circle cx="6" cy="62" r="11" fill="#ef5b4c" stroke="#9aa19c" stroke-width="2"/><rect x="3" y="22" width="6" height="36" fill="#ef5b4c"/></g>
+</svg>

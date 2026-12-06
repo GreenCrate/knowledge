@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="40" y="128" width="240" height="18" rx="3" fill="#2f7d5b"/>
+  <rect x="40" y="146" width="240" height="6" rx="2" fill="#24644a"/>
+  <g fill="#d9b85c"><ellipse cx="110" cy="128" rx="16" ry="4"/><ellipse cx="210" cy="128" rx="16" ry="4"/></g>
+  <path d="M110 128c0-14 4-22 4-34M210 128c0-14-4-22-4-34" stroke="#9aa19c" stroke-width="3" fill="none"/>
+  <path d="M96 128c4-16 24-16 28 0z" fill="#d7dbd8" stroke="#a9afab"/>
+  <rect x="104" y="72" width="112" height="26" rx="10" fill="#e9d6b0" stroke="#c9b28a" stroke-width="2"/>
+  <g transform="rotate(38 240 64)"><rect x="214" y="10" width="20" height="70" rx="10" fill="#2b2f2d"/><path d="M218 80h12l-6 26z" fill="#8a918d"/></g>
+  <g font-family="ui-sans-serif,system-ui" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="52" cy="40" r="11" fill="#2f7d5b"/><text x="52" y="44">1</text>
+    <circle cx="82" cy="40" r="11" fill="#2f7d5b"/><text x="82" y="44">2</text>
+    <circle cx="112" cy="40" r="11" fill="#9aa19c"/><text x="112" y="44">3</text>
+  </g>
+</svg>

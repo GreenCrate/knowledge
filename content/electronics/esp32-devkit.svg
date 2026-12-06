@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect x="40" y="46" width="240" height="108" rx="8" fill="#23302a"/>
+  <rect x="40" y="46" width="240" height="108" rx="8" fill="none" stroke="#3a4a42" stroke-width="2"/>
+  <g fill="#d9b85c">
+    <circle cx="58" cy="56" r="3"/><circle cx="72" cy="56" r="3"/><circle cx="86" cy="56" r="3"/><circle cx="100" cy="56" r="3"/><circle cx="114" cy="56" r="3"/><circle cx="128" cy="56" r="3"/><circle cx="142" cy="56" r="3"/><circle cx="156" cy="56" r="3"/><circle cx="170" cy="56" r="3"/><circle cx="184" cy="56" r="3"/><circle cx="198" cy="56" r="3"/><circle cx="212" cy="56" r="3"/><circle cx="226" cy="56" r="3"/><circle cx="240" cy="56" r="3"/><circle cx="254" cy="56" r="3"/>
+    <circle cx="58" cy="144" r="3"/><circle cx="72" cy="144" r="3"/><circle cx="86" cy="144" r="3"/><circle cx="100" cy="144" r="3"/><circle cx="114" cy="144" r="3"/><circle cx="128" cy="144" r="3"/><circle cx="142" cy="144" r="3"/><circle cx="156" cy="144" r="3"/><circle cx="170" cy="144" r="3"/><circle cx="184" cy="144" r="3"/><circle cx="198" cy="144" r="3"/><circle cx="212" cy="144" r="3"/><circle cx="226" cy="144" r="3"/><circle cx="240" cy="144" r="3"/><circle cx="254" cy="144" r="3"/>
+  </g>
+  <rect x="168" y="70" width="96" height="60" rx="3" fill="#c3c8c5"/>
+  <rect x="174" y="76" width="84" height="48" rx="2" fill="#aab0ac"/>
+  <path d="M232 80h20v10h-14v10h14v10h-14v10" stroke="#8a918d" stroke-width="2" fill="none"/>
+  <text x="186" y="106" font-family="ui-monospace,monospace" font-size="11" fill="#5d6460">ESP32</text>
+  <rect x="26" y="86" width="26" height="28" rx="4" fill="#b9bfbb" stroke="#8a918d"/>
+  <rect x="100" y="84" width="40" height="32" rx="2" fill="#151b18"/>
+  <circle cx="74" cy="80" r="4" fill="#ef5b4c"/><circle cx="74" cy="120" r="4" fill="#4caf7a"/>
+  <rect x="80" y="96" width="12" height="8" rx="1" fill="#d9d9d9"/>
+</svg>

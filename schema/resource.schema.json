@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resource.schema.json",
+  "title": "Resource",
+  "description": "One wiki resource as published in data/resources/{id}.json. The source file is content/{section}/{id}.md (Markdown with YAML frontmatter).",
+  "type": "object",
+  "required": ["id", "title", "type", "section", "summary", "url"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable, globally unique id. Defaults to the file name." },
+    "title": { "type": "string" },
+    "type": { "type": "string", "description": "Free-form kind, e.g. component, module, tool, material, guide, document." },
+    "section": { "type": "string", "description": "Id of the section (folder) that holds the resource." },
+    "summary": { "type": "string", "description": "One sentence shown on cards and in llms.txt." },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "specs": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "array"] }, "description": "Ordered key/value facts shown in the Specs panel." },
+    "source": { "type": ["string", "null"], "format": "uri" },
+    "updated": { "type": ["string", "null"] },
+    "links": { "type": "array", "items": { "type": "string" }, "description": "Ids this resource links to (related + [[wiki links]] in the body)." },
+    "backlinks": { "type": "array", "items": { "type": "string" }, "description": "Ids of resources that link here." },
+    "url": { "type": "string", "description": "HTML page for people." },
+    "permalink": { "type": "string", "description": "Id-based URL that keeps working if the resource moves section." },
+    "data": {
+      "type": "object",
+      "properties": { "json": { "type": "string" }, "markdown": { "type": "string" } }
+    },
+    "preview": { "type": ["string", "null"], "description": "Preview image URL." },
+    "body": { "type": "string", "description": "Markdown body. [[id]], [[id|label]] and [[id#anchor]] are links to other resources." }
+  },
+  "additionalProperties": true
+}

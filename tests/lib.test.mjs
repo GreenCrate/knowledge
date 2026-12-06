@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { parseYamlSubset, renderMarkdown, findWikiLinks } from '../scripts/lib.mjs';
+import { parseYamlSubset, renderMarkdown, findWikiLinks } from '../engine/lib.mjs';
 
 test('frontmatter subset: scalars, lists and maps', () => {
   const d = parseYamlSubset([
@@ -27,7 +27,7 @@ test('headings get stable, unique anchors', () => {
 });
 
 test('build succeeds and writes HTML, data, robots.txt and llms.txt', () => {
-  execFileSync('node', ['scripts/build.mjs'], { env: { ...process.env, OUT_DIR: 'dist-test' } });
+  execFileSync('node', ['bin/knowledge.mjs', 'build'], { env: { ...process.env, OUT_DIR: 'dist-test' } });
   try {
     const index = JSON.parse(fs.readFileSync('dist-test/data/index.json', 'utf8'));
     assert.ok(index.resources.length > 0);
@@ -43,5 +43,25 @@ test('build succeeds and writes HTML, data, robots.txt and llms.txt', () => {
     for (const v of ['light', 'dark', 'system']) assert.match(home, new RegExp(`name="theme" value="${v}"`));
   } finally {
     fs.rmSync('dist-test', { recursive: true, force: true });
+  }
+});
+
+test('config labels and plugin hooks reach the output', async () => {
+  const { build } = await import('../engine/build.mjs');
+  const plugin = {
+    knownKeys: ['pages'],
+    loadResource(r) { r.extraLinks = r.id === 'multimeter' ? ['resistor-10k'] : []; },
+    record: (r) => ({ shout: r.id.toUpperCase() }),
+    eyebrow: () => '<span class="hooked">hooked</span>',
+  };
+  await build({ root: '.', outDir: 'dist-test-hooks', config: { labels: ['thing', 'things'], plugins: [plugin] } });
+  try {
+    const m = JSON.parse(fs.readFileSync('dist-test-hooks/data/resources/multimeter.json', 'utf8'));
+    assert.equal(m.shout, 'MULTIMETER');
+    assert.ok(m.links.includes('resistor-10k'));
+    assert.match(fs.readFileSync('dist-test-hooks/index.html', 'utf8'), /placeholder="Filter things"/);
+    assert.match(fs.readFileSync('dist-test-hooks/tools/multimeter/index.html', 'utf8'), /class="hooked"/);
+  } finally {
+    fs.rmSync('dist-test-hooks', { recursive: true, force: true });
   }
 });

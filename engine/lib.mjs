@@ -51,8 +51,20 @@ export function parseYamlSubset(src) {
   return out;
 }
 
+// Drop a trailing "  # comment" that is outside quotes. A value that starts with # (like #2f7d5b) is kept.
+function stripComment(s) {
+  let q = null;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q) { if (ch === q) q = null; continue; }
+    if (ch === '"' || ch === "'") q = ch;
+    else if (ch === '#' && i > 0 && /\s/.test(s[i - 1])) return s.slice(0, i);
+  }
+  return s;
+}
+
 function parseScalarOrList(s) {
-  s = s.trim();
+  s = stripComment(s).trim();
   if (s.startsWith('[') && s.endsWith(']')) {
     const inner = s.slice(1, -1).trim();
     if (!inner) return [];
@@ -131,6 +143,8 @@ function renderInline(text, ctx) {
     return keep(`<a class="wiki-link" data-id="${id}" href="${target.url}${anchor}">${escapeHtml(label || target.title)}</a>`);
   });
   s = escapeHtml(s);
+  // The one raw HTML tag allowed in prose: <kbd>key</kbd>
+  s = s.replace(/&lt;kbd&gt;(.+?)&lt;\/kbd&gt;/g, '<kbd>$1</kbd>');
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => keep(`<img src="${src}" alt="${alt}" loading="lazy">`));
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
     const ext = /^https?:/.test(href) ? ' rel="noopener"' : '';
@@ -153,14 +167,22 @@ function renderBlocks(lines, ctx, headings, usedIds) {
     if (!line.trim()) { i++; continue; }
 
     // Fenced code
-    const fence = line.match(/^```\s*([\w-]*)/);
+    // ```html preview  -> live example (via ctx.preview) followed by its code
+    const fence = line.match(/^```\s*([\w-]*)\s*(.*)$/);
     if (fence) {
       const buf = [];
       i++;
       while (i < lines.length && !lines[i].startsWith('```')) buf.push(lines[i++]);
       i++;
+      const code = buf.join('\n');
       const lang = fence[1] ? ` class="language-${fence[1]}"` : '';
-      out.push(`<pre><code${lang}>${escapeHtml(buf.join('\n'))}</code></pre>`);
+      const pre = `<pre><code${lang}>${escapeHtml(code)}</code></pre>`;
+      const flags = fence[2].trim().split(/\s+/);
+      if (fence[1] === 'html' && flags.includes('preview') && ctx.preview) {
+        const height = Number((fence[2].match(/\bheight=(\d+)/) || [])[1]) || null;
+        const title = fence[2].replace(/\bpreview\b|\bheight=\d+/g, '').trim().replace(/^["']|["']$/g, '');
+        out.push(ctx.preview(code, { title, pre, height }));
+      } else out.push(pre);
       continue;
     }
 

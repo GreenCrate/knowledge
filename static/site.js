@@ -34,6 +34,26 @@
   const cur = sidebar?.querySelector('.nav-link.is-current');
   if (cur && cur.offsetTop > sidebar.clientHeight * 0.7) sidebar.scrollTop = cur.offsetTop - sidebar.clientHeight / 2;
 
+  // Colour theme switch (the inline script in <head> applies a saved choice before paint).
+  const THEME_KEY = 'wiki:theme';
+  const root = document.documentElement;
+  const radios = document.querySelectorAll('.theme-switch input[name="theme"]');
+  const applyTheme = (value) => {
+    if (value === 'light' || value === 'dark') root.dataset.theme = value;
+    else delete root.dataset.theme;
+    radios.forEach((r) => { r.checked = r.value === (root.dataset.theme || 'system'); });
+  };
+  applyTheme(root.dataset.theme);
+  radios.forEach((r) => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    applyTheme(r.value);
+    try {
+      r.value === 'system' ? localStorage.removeItem(THEME_KEY) : localStorage.setItem(THEME_KEY, r.value);
+    } catch { /* storage unavailable */ }
+  }));
+  // Keep other open tabs in sync.
+  window.addEventListener('storage', (e) => { if (e.key === THEME_KEY) applyTheme(e.newValue); });
+
   // Mobile menu
   const toggle = document.querySelector('.menu-toggle');
   toggle?.addEventListener('click', () => {

@@ -80,7 +80,7 @@ Set `baseUrl` in `content/_site.md` to your public URL to get absolute URLs in t
 
 ## Styling
 
-Colours, radius and fonts are CSS variables at the top of `static/style.css`. Sidebar icons are in `scripts/icons.mjs`; a section picks one with `icon:` in its `_section.md`.
+Colours, radius and fonts are CSS variables at the top of `static/style.css`. The dark palette is defined twice below them (system preference and explicit choice); keep both blocks in sync. Readers switch Light / Dark / System in the top bar; the choice is saved in `localStorage` (`wiki:theme`). Sidebar icons are in `scripts/icons.mjs`; a section picks one with `icon:` in its `_section.md`.
 
 ## Deploying
 

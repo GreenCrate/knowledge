@@ -38,6 +38,9 @@ test('build succeeds and writes HTML, data, robots.txt and llms.txt', () => {
     }
     assert.match(fs.readFileSync('dist-test/robots.txt', 'utf8'), /Allow: \/data\//);
     assert.ok(fs.existsSync('dist-test/llms.txt'));
+    const home = fs.readFileSync('dist-test/index.html', 'utf8');
+    assert.ok(home.indexOf("localStorage.getItem('wiki:theme')") < home.indexOf('assets/style.css'), 'theme boot script runs before the stylesheet');
+    for (const v of ['light', 'dark', 'system']) assert.match(home, new RegExp(`name="theme" value="${v}"`));
   } finally {
     fs.rmSync('dist-test', { recursive: true, force: true });
   }

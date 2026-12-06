@@ -19,6 +19,15 @@ const OUT = path.join(ROOT, process.env.OUT_DIR || 'dist');
 const PREVIEW_EXTS = ['.svg', '.png', '.jpg', '.jpeg', '.webp'];
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+// Colour theme: light, dark or system (default). This runs before first paint so a
+// saved choice never flashes the wrong theme; static/site.js wires up the switch.
+const THEME_BOOT = "(function(d){d.classList.add('js');try{var t=localStorage.getItem('wiki:theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)";
+const THEME_SWITCH = `<fieldset class="theme-switch">
+        <legend class="sr-only">Colour theme</legend>
+        ${[['light', 'sun', 'Light'], ['dark', 'moon', 'Dark'], ['system', 'monitor', 'System']].map(([value, ic, label]) =>
+          `<label title="${label}"><input type="radio" name="theme" value="${value}"${value === 'system' ? ' checked' : ''}>${icon(ic)}<span class="sr-only">${label}</span></label>`).join('\n        ')}
+      </fieldset>`;
+
 const errors = [];
 const fail = (msg) => errors.push(msg);
 
@@ -283,6 +292,8 @@ function page({ depth, title, description, current, crumbs, body, alternates = [
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>${THEME_BOOT}</script>
 <title>${esc(title === site.title ? title : `${title} · ${site.title}`)}</title>
 <meta name="description" content="${esc(description || site.description)}">
 ${canonical}
@@ -318,6 +329,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
           ? `<li><span aria-current="page">${esc(c.label)}</span></li>`
           : `<li><a href="${href(c.url)}">${esc(c.label)}</a>${icon('chevron')}</li>`).join('')}
       </ol></nav>
+      ${THEME_SWITCH}
     </header>
     <main id="main" class="content">
 ${body}

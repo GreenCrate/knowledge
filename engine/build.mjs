@@ -267,9 +267,10 @@ export async function build({ root = process.cwd(), outDir = process.env.OUT_DIR
     ]),
   ].join('\n');
   write('llms.txt', llms);
+  // Hook llmsFullBody(r, api): text to use instead of the raw Markdown (e.g. with long demo markup replaced by links).
   write('llms-full.txt', [
     `# ${site.title}`, '', `> ${site.description}`, '',
-    ...ordered.map((r) => `\n---\n\n<!-- ${abs(`data/resources/${r.id}.md`)} -->\n\n${r.raw.trim()}\n${joined('llmsFull', r, api)}`),
+    ...ordered.map((r) => `\n---\n\n<!-- ${abs(`data/resources/${r.id}.md`)} -->\n\n${(first('llmsFullBody', r, api) ?? r.raw).trim()}\n${joined('llmsFull', r, api)}`),
   ].join('\n'));
 
   // robots.txt — AI crawlers get the data; HTML is for people.
@@ -302,6 +303,7 @@ export async function build({ root = process.cwd(), outDir = process.env.OUT_DIR
 
   // --- HTML ----------------------------------------------------------------
   // Hook headScript(api): inline, render-blocking JS in <head> (e.g. apply a saved look before first paint).
+  // Hook headLinks(api, { up }): HTML placed after the stylesheets on every page; `up` is the path back to the site root.
   const headScript = all('headScript', api).join(';\n');
   function page({ depth, title, description, current, crumbs, body, alternates = [], jsonLd }) {
     const up = '../'.repeat(depth);
@@ -332,7 +334,7 @@ ${headScript ? `<script>${headScript}</script>\n` : ''}<title>${esc(title === si
 <meta name="description" content="${esc(description || site.description)}">
 ${canonical}
 <link rel="stylesheet" href="${href('assets/style.css')}">
-${hasAsset('custom.css') ? `<link rel="stylesheet" href="${href('assets/custom.css')}">` : ''}
+${hasAsset('custom.css') ? `<link rel="stylesheet" href="${href('assets/custom.css')}">` : ''}${all('headLinks', api, { up }).map((h) => `\n${h}`).join('')}
 <link rel="icon" href="${href('assets/favicon.svg')}" type="image/svg+xml">
 <link rel="alternate" type="application/json" href="${href('data/index.json')}" title="Site index (JSON)">
 ${alternates.map((a) => `<link rel="alternate" type="${a.type}" href="${href(a.href)}" title="${esc(a.title)}">`).join('\n')}

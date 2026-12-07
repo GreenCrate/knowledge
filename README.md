@@ -130,6 +130,8 @@ my-wiki/
 | `writeFiles(api)` | Before HTML is written | nothing; write extra files with `api.write(path, text)` |
 | `record(r, full, api)`, `index(api)` | JSON output | fields to add |
 | `llmsData(api)`, `llms(api)`, `llmsFull(r, api)`, `robotsAllow(api)` | Text outputs | lines, a string, or paths |
+| `llmsFullBody(r, api)` | A resource's text in `llms-full.txt` (first hook wins) | a string, or `null` to keep the raw Markdown |
+| `headScript(api)`, `headLinks(api, { up })` | Every page's `<head>` | inline JS that runs before first paint; HTML placed after the stylesheets (`up` is the path to the site root) |
 | `markdownCtx(r, api)` | Rendering a resource body | renderer options, e.g. `preview(code, { title, pre, height })` for ```` ```html preview ```` fences |
 | `cardPreview(r, up, api)`, `cardMeta(r, api)` | Cards | HTML |
 | `eyebrow`, `hero`, `sideBlocks`, `dataLinks` `(r, api)` | Resource page | HTML |
